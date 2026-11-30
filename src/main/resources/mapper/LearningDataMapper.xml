@@ -12,6 +12,23 @@
       AND item_name = #{itemName}
   </select>
 
+  <select id="sumByCategoryAndMonth" resultType="com.spring.entity.MonthlyTotal">
+    SELECT
+      c.name AS categoryName,
+      l.learning_month AS learningMonth,
+      COALESCE(SUM(l.learning_time), 0) AS totalTime
+    FROM categories c
+    LEFT JOIN learning_data l
+      ON l.category_id = c.id
+      AND l.user_id = #{userId}
+      AND l.learning_month IN
+        <foreach collection="months" item="m" open="(" separator="," close=")">
+          #{m}
+        </foreach>
+    GROUP BY c.id, c.name, l.learning_month
+    ORDER BY c.id
+  </select>
+
   <insert id="insert">
     INSERT INTO learning_data (
       user_id,

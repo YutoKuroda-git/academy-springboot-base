@@ -7,12 +7,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import com.spring.service.LearningDataService;
+import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
 public class TopController {
 
   private final UserMapper userMapper;
+  private final LearningDataService learningDataService;
 
   @GetMapping("/top")
   public String showTop(HttpSession session, Model model) {
@@ -30,6 +33,8 @@ public class TopController {
     }
 
     model.addAttribute("user", user);
+    model.addAttribute("chartLabels", List.of("先々月", "先月", "今月"));
+    model.addAttribute("chartData", learningDataService.getChartData(userId));
 
     return "top";
   }
