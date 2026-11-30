@@ -5,7 +5,7 @@
   <header class="header"
     th:fragment="header(pageType)"
     th:classappend="|header--${pageType}|">
-    <p class="header-logo">My Portfolio</p>
+    <a class="header-logo" th:href="@{/top}">My Portfolio</a>
 
     <a class="header-button" 
       th:if="${pageType == 'register'}"

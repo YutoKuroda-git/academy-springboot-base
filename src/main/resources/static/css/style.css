@@ -28,6 +28,7 @@ body {
   font-size: 36px;
   line-height: 100%;
   color: #fff;
+  text-decoration: none;
 }
 
 .header-button { 
@@ -266,6 +267,12 @@ body {
   font-size: 36px;
   font-weight: 700;
   border-bottom: 2px solid #00000080;
+}
+
+.chart-container {
+  position: relative;
+  width: 960px;
+  margin: 40px auto 0;
 }
 
 .btn-edit {

@@ -3,6 +3,8 @@ package com.spring.mapper;
 import com.spring.entity.LearningData;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import com.spring.entity.MonthlyTotal;
+import java.util.List;
 
 @Mapper
 public interface LearningDataMapper {
@@ -28,5 +30,10 @@ public interface LearningDataMapper {
   void deleteByIdAndUserId(
     @Param("id") Long id,
     @Param("userId") Long userId
+  );
+
+  List<MonthlyTotal> sumByCategoryAndMonth(
+    @Param("userId") Long userId,
+    @Param("months") List<Integer> months
   );
 }

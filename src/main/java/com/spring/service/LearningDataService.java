@@ -6,6 +6,13 @@ import com.spring.mapper.LearningDataMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import com.spring.entity.MonthlyTotal;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class LearningDataService {
@@ -43,5 +50,29 @@ public class LearningDataService {
     }
     learningDataMapper.deleteByIdAndUserId(id, userId);
     return data;
+  }
+
+  public Map<String, List<Long>> getChartData(Long userId) {
+    YearMonth now = YearMonth.now();
+    
+    List<Integer> months = List.of(
+      now.minusMonths(2).getMonthValue(),
+      now.minusMonths(1).getMonthValue(),
+      now.getMonthValue());
+
+    List<MonthlyTotal> rows = learningDataMapper.sumByCategoryAndMonth(userId, months);
+
+    Map<String, List<Long>> result = new LinkedHashMap<>();
+    for (MonthlyTotal row : rows) {
+      List<Long> totals = result.computeIfAbsent(
+        row.getCategoryName(), k -> new ArrayList<>(List.of(0L, 0L, 0L)));
+      if (row.getLearningMonth() != null) {
+        int index = months.indexOf(row.getLearningMonth());
+        if (index >= 0) {
+          totals.set(index, row.getTotalTime());
+        }
+      }
+    }
+    return result;
   }
 }

@@ -41,8 +41,41 @@
       <h3 class="chart-title">学習チャート</h3>
       <a class="btn btn-edit" th:href="@{/skills}">編集する</a>
     </section>
+
+    <section class="chart-container">
+      <canvas id="skillChart"></canvas>
+    </section>
   </main>
 
   <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script th:inline="javascript">
+    const labels = /*[[${chartLabels}]]*/ [];
+    const chartData = /*[[${chartData}]]*/ {};
+
+    const colors = [
+      'rgba(255, 100, 130, 0.5)',
+      'rgba(255, 160, 65, 0.5)',
+      'rgba(255, 205, 85, 0.5)'
+    ];
+
+    const datasets = Object.entries(chartData).map(([name, data], i) => ({
+      label: name,
+      data: data,
+      backgroundColor: colors[i % colors.length]
+    }));
+
+    new Chart(document.getElementById('skillChart'), {
+      type: 'bar',
+      data: { labels: labels, datasets: datasets },
+      options: {
+        scales: {
+          x: {ticks: {color: '#000000', font: { family: '"Roboto", sans-serif', size: 14, weight: 400 }}},
+          y: {beginAtZero: true, suggestedMax: 100, ticks: {precision: 0, color: '#000000', font: { family: '"Roboto", sans-serif', size: 12, weight: 400 }}}
+        },
+      }
+    });
+  </script>
 </body>
 </html>
